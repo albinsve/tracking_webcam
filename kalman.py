@@ -1,7 +1,7 @@
 # State vector: [x, y, vx, vy, ax, ay] 
 import numpy as np
 
-dt = 0.033  # Assuming ~30 FPS, so dt ~ 1/30
+dt: float = 0.033  # Assuming ~30 FPS, so dt ~ 1/30
 
 F = np.array([[1, 0, dt, 0, 0.5*dt**2, 0],
             [0, 1, 0, dt, 0, 0.5*dt**2],

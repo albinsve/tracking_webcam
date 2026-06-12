@@ -12,18 +12,18 @@ from ultralytics import YOLO
 import kalman
 
 # Toggle between live webcam (0) and recorded video (1)
-USE_RECORDED = False  # Set to True to use recorded video, False for live webcam
+USE_RECORDED = True  # Set to True to use recorded video, False for live webcam
 VIDEO_SOURCE = './recordings/sample.mp4' if USE_RECORDED else 0
 
 # Defining the input videostream
 cap = cv2.VideoCapture(VIDEO_SOURCE)
+print("Video source opened:", cap.isOpened())
 
 model = YOLO('yolov8n.pt')
 
 # Defining the frame resolution and size
 width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
 height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
-fps = cap.get(cv2.CAP_PROP_FPS)
 center_x = width // 2
 center_y = height // 2  
 
@@ -32,7 +32,7 @@ dt = 0.033  # Default to ~30fps if fps is invalid
 
 kalman.dt = dt  # Set the Kalman filter's dt
 
-# INitialize Kalman filter state and covariance
+# Initialize Kalman filter state and covariance
 x = np.array([center_x, center_y, 0, 0, 0, 0], dtype=float)  # Initial state: [x, y, vx, vy, ax, ay]
 P = np.eye(6) * 1000  # Initial covariance
 
@@ -95,9 +95,6 @@ cv2.destroyAllWindows()
 
 
 ### Visualization of the tracking results
-
-print("Visualizing tracking results...")
-print(f"Total measurements: {len(measurements)}, Predictions: {len(predictions)}, Updates: {len(updates)}")
 
 plt.figure()
 
